@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Write one funny line about deploying code on a Friday.
 
-The pain is a duplicate that refuses to stay fixed: a Friday repair
-for double receipts makes the payment processor refund every order
-since 2019, and then, true to the original bug, it does the whole
-thing twice. The last word is the callback.
+The pain is personal this time: a one-line receipt fix refunds
+every order since 2019, twice, and the person who shipped it
+spends his own wedding debugging it on mute. The last two words
+are the whole weekend, ruined quietly.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Friday I fixed duplicate receipts; by Saturday our payment "
-    "processor had refunded every order since 2019, twice."
+    "Friday's one-line receipt fix refunded every order "
+    "since 2019 twice; I debugged it from my own wedding, on mute."
 )
 
 
@@ -22,18 +22,16 @@ def validate(line: str) -> None:
     assert 1 <= len(line) <= 140, "the gate allows 1 to 140 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
     assert line.count(".") == 1 and line.endswith("."), "one sentence"
-    # Beat one is the small, sensible Friday fix.
-    assert line.startswith("Friday I fixed duplicate receipts"), "setup"
-    # Beat two escalates past the weekend into years of orders.
-    assert "by Saturday" in line, "the weekend is already gone"
-    assert "refunded every order since 2019" in line, "blast radius"
-    # The payoff reuses the bug: the refund itself is duplicated.
-    assert line.endswith(", twice."), "callback last"
+    # Beat one is the tiny Friday change: one line, receipts only.
+    assert line.startswith("Friday's one-line receipt fix"), "setup"
+    # Beat two is the blast radius: years of orders, refunded twice.
+    assert "refunded every order since 2019 twice" in line, "blast radius"
+    # Beat three is the human cost: his own wedding, and it lands last.
+    assert line.endswith("from my own wedding, on mute."), "payoff last"
     assert len(line) == 112, "the tightened final length, no drift"
     assert 16 <= len(line.split()) <= 22, "one breath, spoken aloud"
-    # The word duplicate appears once in the setup and returns as
-    # the doubled refund, never as a second setup.
-    assert line.count("duplicate") == 1, "one planted duplicate"
+    # The word wedding appears once: one scene, no second setup.
+    assert line.count("wedding") == 1, "one planted wedding"
 
 
 def main() -> None:
