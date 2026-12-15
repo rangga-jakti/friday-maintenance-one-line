@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """Write one funny line about deploying code on a Friday.
 
-The joke is a literal trade: a hotfix that only corrects the spelling
-of the word "maintenance" buys the whole team an actual weekend of
-maintenance. The smallest possible Friday change carries the largest
-possible weekend cost, and the payoff word was sitting in the setup
-from the first beat.
+The pain is a duplicate that refuses to stay fixed: a Friday repair
+for double receipts makes the payment processor refund every order
+since 2019, and then, true to the original bug, it does the whole
+thing twice. The last word is the callback.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Shipped a Friday hotfix for a typo in 'maintenance' "
-    "and bought the whole team a weekend of it."
+    "Friday I fixed duplicate receipts; by Saturday our payment "
+    "processor had refunded every order since 2019, twice."
 )
 
 
@@ -22,18 +21,19 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 140, "the gate allows 1 to 140 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # One sentence: a single closing period carries both beats.
     assert line.count(".") == 1 and line.endswith("."), "one sentence"
-    # Beat one is the tiny Friday change: a typo fix, nothing more.
-    assert line.startswith("Shipped a Friday hotfix for a typo"), "setup"
-    # The setup names the word the payoff will cash in.
-    assert "in 'maintenance'" in line, "the planted word"
-    # Beat two widens the blast radius from the shipper to the team.
-    assert "bought the whole team" in line, "blast radius"
-    # The payoff lands last and reuses the planted word by reference.
-    assert line.endswith("a weekend of it."), "payoff last"
-    assert len(line) == 94, "the tightened final length, no drift"
-    assert 15 <= len(line.split()) <= 22, "one breath, spoken aloud"
+    # Beat one is the small, sensible Friday fix.
+    assert line.startswith("Friday I fixed duplicate receipts"), "setup"
+    # Beat two escalates past the weekend into years of orders.
+    assert "by Saturday" in line, "the weekend is already gone"
+    assert "refunded every order since 2019" in line, "blast radius"
+    # The payoff reuses the bug: the refund itself is duplicated.
+    assert line.endswith(", twice."), "callback last"
+    assert len(line) == 112, "the tightened final length, no drift"
+    assert 16 <= len(line.split()) <= 22, "one breath, spoken aloud"
+    # The word duplicate appears once in the setup and returns as
+    # the doubled refund, never as a second setup.
+    assert line.count("duplicate") == 1, "one planted duplicate"
 
 
 def main() -> None:
